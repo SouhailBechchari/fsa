@@ -19,7 +19,6 @@ export function Preloader({
   onComplete: () => void
 }) {
   const [open, setOpen] = useState(false)
-  const [fading, setFading] = useState(false)
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -30,17 +29,11 @@ export function Preloader({
     return () => window.clearTimeout(id)
   }, [onReveal])
 
-  // Keep the 3D logo visible while the panels split, then make it travel
-  // toward the hero before the loader is removed.
   useEffect(() => {
     if (!open) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const fade = window.setTimeout(() => setFading(true), reduced ? 110 : 1500)
-    const done = window.setTimeout(onComplete, reduced ? 170 : 1950)
-    return () => {
-      window.clearTimeout(fade)
-      window.clearTimeout(done)
-    }
+    const id = window.setTimeout(onComplete, reduced ? 140 : 1000)
+    return () => window.clearTimeout(id)
   }, [open, onComplete])
 
   return (
@@ -53,22 +46,20 @@ export function Preloader({
       <div className="fsa-opening-panel fsa-opening-bottom" aria-hidden="true" />
       <div className="fsa-opening-center">
         {/* The very same 3D logo that will continue in the hero. */}
-        <div className={`fsa-opening-3d ${fading ? 'is-fading' : ''}`} aria-hidden="true">
+        <div className="fsa-opening-3d" aria-hidden="true">
           <Suspense fallback={null}>
             <HeroScene3D mode="intro" startAt={startAt} className="h-full w-full" />
           </Suspense>
         </div>
-        <div className="fsa-opening-copy">
-          <img
-            src="/assets/logo/fsa-logo-horizontal-blanc.svg"
-            alt="Forma Santé Académie"
-            className="fsa-opening-logo"
-            width={220}
-            height={48}
-          />
-          <span className="fsa-opening-line" aria-hidden="true" />
-          <span className="fsa-opening-caption">Forma Santé Académie · Casablanca</span>
-        </div>
+        <img
+          src="/assets/logo/fsa-logo-horizontal-blanc.svg"
+          alt="Forma Santé Académie"
+          className="fsa-opening-logo"
+          width={220}
+          height={48}
+        />
+        <span className="fsa-opening-line" aria-hidden="true" />
+        <span className="fsa-opening-caption">Forma Santé Académie · Casablanca</span>
       </div>
     </div>
   )

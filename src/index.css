@@ -380,8 +380,8 @@ details.accordion[open] .accordion-icon {
     opacity: 1; animation: none; transform: none; filter: none;
   }
   .tilt-card { transition: none; }
-  .fsa-opening-panel, .fsa-opening-copy, .fsa-opening-line, .fsa-opening-3d { transition: none; animation: none; }
-  .fsa-opening-3d.is-fading { opacity: 1; transform: none; }
+  .fsa-opening-panel, .fsa-opening-center, .fsa-opening-line, .fsa-opening-3d { transition: none; animation: none; }
+  .fsa-opening-out .fsa-opening-3d { opacity: 1; transform: none; }
   .fsa-opening-line { width: 130px; }
 }
 
@@ -419,37 +419,24 @@ details.accordion[open] .accordion-icon {
   align-items: center;
   justify-content: center;
   gap: 1.25rem;
-}
-/* Seul le texte du loader disparaît : l'objet 3D reste visible. */
-.fsa-opening-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
   transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fsa-opening-out .fsa-opening-copy {
+.fsa-opening-out .fsa-opening-center {
   opacity: 0;
   transform: scale(1.18);
 }
-/* Le logo 3D du loader est le même objet que celui du hero : il reste affiché
-   pendant l'ouverture, puis glisse vers la droite avant de se fondre. */
+/* Le logo 3D du loader est le même objet que celui du hero : il se fond
+   dans la scène finale quand les panneaux s'ouvrent. */
 .fsa-opening-3d {
   position: relative;
   height: clamp(200px, 34vh, 330px);
   width: clamp(200px, 34vh, 330px);
   margin-bottom: -0.25rem;
-  opacity: 1;
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fsa-opening-3d.is-fading {
+.fsa-opening-out .fsa-opening-3d {
   opacity: 0;
-  transform: translateX(18vw) scale(0.9);
-}
-@media (max-width: 767px) {
-  .fsa-opening-3d.is-fading {
-    transform: translateX(22vw) scale(0.85);
-  }
+  transform: scale(1.22);
 }
 .fsa-opening-logo {
   height: 28px;
